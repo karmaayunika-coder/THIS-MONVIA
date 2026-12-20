@@ -46,7 +46,6 @@ int main() {
     printf("       MONTHLY FINANCIAL CHECK-IN       \n");
     printf("========================================\n\n");
 
-
 	while (1) {
         printf("Total pemasukan bulan ini (Rp): ");
         if (!bacaAngka(&pemasukan)) {
@@ -83,5 +82,45 @@ int main() {
 		printf("\n----------------------------------------\n");
         printf("             EXPENSE TRACKER            \n");
         printf("----------------------------------------\n");
+
+		while (1) {
+        printf("Nominal pengeluaran (Rp): ");
+        if (!bacaAngka(&nominal)) {
+            printf("Input harus berupa angka (tanpa titik/koma)!\n");
+            continue;
+            }
+            if (nominal <= 0) {
+                printf("Nominal harus lebih dari 0!\n");
+                continue;
+            }
+            break;
+        }
+
+		 printf("\nPilih kategori pengeluaranmu:\n");
+         printf("1. Primer   (Kebutuhan utama)\n");
+         printf("2. Sekunder (Kebutuhan tambahan)\n");
+         printf("3. Tersier  (Keinginan / hiburan)\n");
+
+        while (1) {
+            printf("Pilihan kategori: ");
+            if (!bacaAngka(&tmp) || tmp < 1 || tmp > 3) {
+                printf("Kategori tidak valid! Pilih 1, 2, atau 3.\n");
+                continue;
+            }
+            kategori = (int)tmp;
+            break;
+        }
+
+		if (kategori == 1) {
+            primer += nominal;
+        } else if (kategori == 2) {
+            sekunder += nominal;
+        } else {
+            tersier += nominal;
+        }
+
+        totalPengeluaran += nominal;
+        sisaBudget = budget - totalPengeluaran;
+
 
 		
