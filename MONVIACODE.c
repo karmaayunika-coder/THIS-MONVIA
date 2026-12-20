@@ -122,5 +122,38 @@ int main() {
         totalPengeluaran += nominal;
         sisaBudget = budget - totalPengeluaran;
 
+		 printf("\n----------------------------------------\n");
+        printf("           BUDGET MONITORING            \n");
+        printf("----------------------------------------\n");
+
+        printf("Total pengeluaran: Rp%lld\n", totalPengeluaran);
+        printf("Sisa budget      : Rp%lld\n", sisaBudget);
+
+        if (totalPengeluaran > budget) {
+            printf("\n[!] STATUS: OVER BUDGET\n");
+            printf("Pengeluaran telah melewati batas budget!\n");
+        } else if (totalPengeluaran >= batasWarning) {
+            printf("\n[!] STATUS: WARNING\n");
+            printf("Pengeluaran mendekati batas budget!\n");
+        } else {
+            printf("\n[OK] STATUS: AMAN\n");
+            printf("Pengeluaran masih dalam batas budget.\n");
+        }
+
+        printf("----------------------------------------\n");
+		while (1) {
+            printf("\nTambah pengeluaran lagi?\n");
+            printf("1 = Ya | 0 = Tidak\n");
+            printf("Pilihan: ");
+            if (!bacaAngka(&tmp) || (tmp != 0 && tmp != 1)) {
+                printf("Pilihan tidak valid! Masukkan 1 atau 0.\n");
+                continue;
+            }
+            lagi = (int)tmp;
+            break;
+        }
+
+    } while (lagi == 1);
+
 
 		
